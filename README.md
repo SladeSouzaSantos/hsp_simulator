@@ -478,3 +478,7 @@ Para isolar a transposição, configure **a mesma série horária** de GHI/DHI/D
 [MIT](LICENSE). Fonte inicial: [hsp_simulator](https://github.com/SladeSouzaSantos/hsp_simulator). Modelos científicos/serviços: [pvlib-python](https://pvlib-python.readthedocs.io/), [NASA POWER Hourly](https://power.larc.nasa.gov/docs/services/api/temporal/hourly/), [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/). Os dados de terceiros seguem suas respectivas condições de acesso.
 
 Os protocolos de validação, o histórico de auditoria e as limitações estão consolidados neste `README.md`; não há dependência dos antigos arquivos de documentação separados.
+
+## Implantação MiniMac
+
+A nova implantação utiliza Docker Compose e Nginx centralizado, não o Swarm do Raspberry Pi descrito historicamente acima. Veja [o runbook MiniMac](deploy/README.md).
