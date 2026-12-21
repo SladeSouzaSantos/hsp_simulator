@@ -1,0 +1,36 @@
+services:
+  hsp-api:
+    image: ${DEPLOY_IMAGE:?set a release image}
+    command: ["python", "-m", "uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 30s
+    networks:
+      edge:
+        aliases: ["hsp-api-${DEPLOY_ENV:?set deployment environment}"]
+  hsp-dashboard:
+    image: ${DEPLOY_IMAGE:?set a release image}
+    command: ["streamlit", "run", "dashboard.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.serverAddress", "${DEPLOY_HOST:?set public hostname}", "--browser.serverPort", "443"]
+    restart: unless-stopped
+    environment:
+      API_URL: "http://hsp-api-${DEPLOY_ENV}:8000"
+    depends_on:
+      hsp-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5).read().strip() == b'ok'"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 30s
+    networks:
+      edge:
+        aliases: ["hsp-dashboard-${DEPLOY_ENV}"]
+networks:
+  edge:
+    external: true
+    name: ${NGINX_EDGE_NETWORK:-nginx_default}
