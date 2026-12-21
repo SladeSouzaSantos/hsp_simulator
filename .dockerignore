@@ -7,3 +7,9 @@
 **/*.log
 .env
 dashboard/components/solar3d_drag/editor.bundle.js
+.env.*
+.minimac-*
+/nginx.conf
+*.pem
+*.key
+.streamlit/secrets.toml
